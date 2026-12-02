@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sol Collections Dashboard</title>
+<link rel="icon" href="logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div id="demoBanner" class="demo-banner" hidden>DEMO MODE · SAMPLE DATA AND DATES</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo-card"><img id="logo" src="logo.jpeg" alt="Sol Transportation Solutions LLC" width="1536" height="1024"></div>
+    <div class="period">
+      <span class="eyebrow">Collections Dashboard</span>
+      <h1 id="period">—</h1>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Team overview">
+    <article class="kpi kpi-today">
+      <span class="kpi-label">Collected Today</span>
+      <strong id="kToday" class="kpi-value">—</strong>
+    </article>
+    <article class="kpi kpi-month">
+      <span class="kpi-label">Collected This Month</span>
+      <strong id="kMonth" class="kpi-value">—</strong>
+    </article>
+    <article class="kpi kpi-record">
+      <span class="kpi-label">Company Record</span>
+      <strong id="kRecord" class="kpi-value">—</strong>
+    </article>
+  </section>
+
+  <section class="panel" aria-label="Collections by agent">
+    <table id="agentsTable">
+      <thead>
+        <tr>
+          <th class="c-rank">#</th>
+          <th class="c-name">Agent</th>
+          <th class="c-num c-month" title="Amount collected by this agent this month">Fee</th>
+          <th class="c-num">Goal</th>
+          <th class="c-num">Today</th>
+          <th class="c-num">Week 1</th>
+          <th class="c-num">Week 2</th>
+          <th class="c-num">Week 3</th>
+          <th class="c-num">Week 4</th>
+          <th class="c-pct">Progress</th>
+          <th class="c-num">Broker Record</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="emptyMsg" class="empty" hidden>No agents found in the spreadsheet.</p>
+  </section>
+
+  <footer class="foot">
+    <span id="status" class="status" role="status"><i class="dot"></i><span id="statusText">Connecting…</span></span>
+    <span id="audit" class="audit" hidden></span>
+    <button id="connectBtn" class="btn btn-small" type="button" hidden>Connect with Google</button>
+  </footer>
+</div>
+
+<!-- Pantalla de configuración / autorización -->
+<div id="gate" class="gate" hidden>
+  <div class="gate-card">
+    <h2 id="gateTitle">Connection Setup</h2>
+    <p id="gateText" class="gate-text"></p>
+    <form id="setupForm" autocomplete="off">
+      <label for="fSheet">Google Sheet ID or URL</label>
+      <input id="fSheet" type="text" placeholder="https://docs.google.com/spreadsheets/d/…">
+      <label for="fClient">OAuth Client ID (Google Cloud)</label>
+      <input id="fClient" type="text" placeholder="123456-abc.apps.googleusercontent.com">
+      <label for="fGid">Main tab gid</label>
+      <input id="fGid" type="number" min="0" value="0">
+      <div class="gate-actions">
+        <button class="btn" type="submit">Save and Connect</button>
+        <button class="btn btn-ghost" id="demoBtn" type="button">View Demo</button>
+      </div>
+    </form>
+    <div id="authBox" hidden>
+      <div class="gate-actions"><button class="btn" id="authBtn" type="button">Connect with Google</button></div>
+    </div>
+    <p id="gateErr" class="gate-err" role="alert"></p>
+  </div>
+</div>
+
+<!-- Celebración -->
+<div id="celebration" class="celebration" aria-hidden="true">
+  <div class="rays"></div>
+  <div id="bills" class="bills"></div>
+  <div class="cel-stage">
+    <div class="cel-photo"><img id="celImg" src="goku.jpeg" alt="" onerror="this.parentNode.hidden=true"></div>
+    <div class="cel-badge">New Payment!</div>
+    <div id="celName" class="cel-name"></div>
+    <div id="celAmount" class="cel-amount"></div>
+  </div>
+</div>
+
+<!-- Panel de pruebas (solo demostración) -->
+<aside id="demoPanel" class="demo-panel" hidden>
+  <details>
+    <summary>Demo Controls</summary>
+    <div class="demo-actions">
+      <button type="button" data-act="cobro">Add One Payment</button>
+      <button type="button" data-act="dos">Add Two Payments</button>
+      <button type="button" data-act="corregir">Edit Last Payment</button>
+      <button type="button" data-act="renombrar">Rename Agent #1</button>
+      <button type="button" data-act="agente">Add Agent</button>
+      <button type="button" data-act="meta">Change a Goal</button>
+      <button type="button" data-act="orden">Reorder Rows</button>
+    </div>
+  </details>
+</aside>
+
+<script>window.STS_FORCE_DEMO = window.STS_FORCE_DEMO || false;</script>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="demo.js"></script>
+<script src="sheets.js"></script>
+<script src="celebration.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
